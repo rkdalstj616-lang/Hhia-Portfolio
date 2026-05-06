@@ -1,15 +1,9 @@
 {
-  "name": "backend",
+  "name": "minseo-root",
   "version": "1.0.0",
-  "description": "Backend API for minseo project",
-  "main": "server.js",
+  "private": true,
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
-  },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2"
+    "postinstall": "npm --prefix frontend install && npm --prefix frontend run build && node ./scripts/copy-export.mjs",
+    "start": "node backend/server.js"
   }
 }
