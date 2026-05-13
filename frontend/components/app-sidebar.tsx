@@ -1,12 +1,11 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { Link, useLocation } from 'react-router-dom'
 import { Settings, LogIn, LogOut } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { useAdmin } from '@/lib/admin-context'
-import { getSettings, verifyAdminPassword } from '@/lib/storage'
+import { getSettings, updateSettings, verifyAdminPassword } from '@/lib/storage'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -132,7 +131,7 @@ const navItems = [
 ]
 
 export function AppSidebar() {
-  const pathname = usePathname()
+  const pathname = useLocation().pathname
   const { isAdmin, setIsAdmin } = useAdmin()
   const [showLoginDialog, setShowLoginDialog] = useState(false)
   const [showSettingsDialog, setShowSettingsDialog] = useState(false)
@@ -159,7 +158,7 @@ export function AppSidebar() {
       <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-sidebar-border bg-sidebar">
         {/* Logo / Title */}
         <div className="flex h-16 items-center justify-center border-b border-sidebar-border">
-          <Link href="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <GreenGrapeLogo />
             <span className="text-lg font-semibold text-sidebar-foreground">Hia</span>
           </Link>
@@ -173,7 +172,7 @@ export function AppSidebar() {
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 className={cn(
                   'group relative flex items-center gap-3 overflow-hidden rounded-2xl border-2 px-3 py-2.5 text-sm font-semibold text-foreground transition-all',
                   item.decoBorder,
@@ -291,7 +290,6 @@ function AdminSettingsDialog({
   }, [open])
 
   const handleSave = async () => {
-    const { updateSettings } = await import('@/lib/storage')
     updateSettings({ geminiApiKey: apiKey })
     setSaved(true)
     setTimeout(() => setSaved(false), 2000)

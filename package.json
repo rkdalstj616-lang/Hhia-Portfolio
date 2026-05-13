@@ -2,8 +2,12 @@
   "name": "minseo-root",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "postinstall": "npm --prefix frontend install && npm --prefix frontend run build && node ./scripts/copy-export.mjs",
+    "postinstall": "npm --prefix frontend install && npm --prefix backend install && npm run build",
+    "build": "npm --prefix frontend run build && node ./scripts/copy-export.mjs",
     "start": "node backend/server.js"
   }
 }

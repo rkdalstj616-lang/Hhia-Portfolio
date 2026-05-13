@@ -5,9 +5,8 @@ import { fileURLToPath } from 'url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..')
 const frontendRoot = path.join(repoRoot, 'frontend')
-const exportDir = path.join(frontendRoot, 'out')
+const exportDir = path.join(frontendRoot, 'dist')
 const backendDistDir = path.join(repoRoot, 'backend', 'dist')
-const frontendDistDir = path.join(frontendRoot, 'dist')
 
 async function copyExport(targetDir) {
   await rm(targetDir, { recursive: true, force: true })
@@ -23,9 +22,8 @@ async function main() {
   }
 
   try {
-    await copyExport(frontendDistDir)
     await copyExport(backendDistDir)
-    console.log('Export copied to frontend/dist and backend/dist')
+    console.log('Vite dist copied to backend/dist')
   } catch (err) {
     console.error('Failed to copy export:', err)
     process.exit(1)

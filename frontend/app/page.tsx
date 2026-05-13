@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
 import { User, Palette, PenTool, MessageSquare, ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const categories = [
@@ -59,7 +59,7 @@ export default function HomePage() {
             {categories.map((category) => {
               const Icon = category.icon
               return (
-                <Link key={category.href} href={category.href}>
+                <Link key={category.href} to={category.href}>
                   <Card className="group relative overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1">
                     <div className={`absolute inset-0 bg-gradient-to-br ${category.gradient} opacity-50`} />
                     <CardHeader className="relative pb-2">

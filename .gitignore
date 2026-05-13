@@ -1,6 +1,12 @@
 # Common ignores
 node_modules/
 .next/
+.build/
+.vite/
+/build/
+/backend/dist/
+/frontend/dist/
+/frontend/out/
 .DS_Store
 
 # Environment variables
